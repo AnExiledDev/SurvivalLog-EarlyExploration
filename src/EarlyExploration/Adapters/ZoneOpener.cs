@@ -25,8 +25,8 @@ namespace EarlyExploration.Adapters;
 /// </summary>
 public sealed class ZoneOpener : MonoBehaviour
 {
-    private const float CheckSeconds = 1f;
-    private const float RetrySeconds = 30f;
+    private const double CheckSeconds = 1;
+    private const double RetrySeconds = 30;
 
     internal static IReadOnlyDictionary<int, int> OpenDays = new Dictionary<int, int>();
     internal static ModLog? Log;
@@ -35,8 +35,8 @@ public sealed class ZoneOpener : MonoBehaviour
     private readonly GateReports _gateReports = new();
     private readonly HashSet<string> _reported = new();
     private readonly TechCompanyLimits _techCompany;
-    private float _nextCheckAt;
-    private float _nextStartAt;
+    private double _nextCheckAt;
+    private double _nextStartAt;
     private bool _manualRewardTried;
 
     public ZoneOpener(IntPtr pointer) : base(pointer)
@@ -46,7 +46,7 @@ public sealed class ZoneOpener : MonoBehaviour
 
     private void Update()
     {
-        var now = Time.realtimeSinceStartup;
+        var now = Clock.Now;
 
         if (now < _nextCheckAt) return;
 
@@ -147,7 +147,7 @@ public sealed class ZoneOpener : MonoBehaviour
     {
         if (run is not { Tags: { } tags, Clock: { } clock, Events: { } events }) return;
 
-        var now = Time.realtimeSinceStartup;
+        var now = Clock.Now;
 
         if (now < _nextStartAt) return;
 

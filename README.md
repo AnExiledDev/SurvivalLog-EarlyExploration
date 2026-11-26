@@ -53,7 +53,7 @@ Settings live in `BepInEx\config\com.dev.survivallog.earlyexploration.cfg`, crea
 
 Built against BepInEx `6.0.0-be.788`.
 
-Check `BepInEx\LogOutput.log` for `===== Early Exploration 0.1.11 started`, followed by a line listing each zone's open day and a line with the two Tech Company settings. Once a run has loaded, each zone logs the day it opens on, `opened, added ...` when its story lock is lifted, `gave the workbench manual's reward` when the workbench repair is started early, `started the Noisemaker event` when the way out is opened early, and a `Tech Company:` line when one of its settings takes effect. The same lines are in `BepInEx\early-exploration.log`, which survives restarts. Once it passes 1 MB, it is renamed to `early-exploration.log.1` and a new one is started.
+Check `BepInEx\LogOutput.log` for `===== Early Exploration 0.1.12 started`, followed by a line listing each zone's open day and a line with the two Tech Company settings. Once a run has loaded, each zone logs the day it opens on, `opened, added ...` when its story lock is lifted, `gave the workbench manual's reward` when the workbench repair is started early, `started the Noisemaker event` when the way out is opened early, and a `Tech Company:` line when one of its settings takes effect. The same lines are in `BepInEx\early-exploration.log`, which survives restarts. Once it passes 1 MB, it is renamed to `early-exploration.log.1` and a new one is started.
 
 ## Feedback and bug reports
 

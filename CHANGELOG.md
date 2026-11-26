@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.12
+
+- Small speed up: the mod reads the time in a cheaper way.
+- Made for Survival Log 1.1.21671.
+
 ## 0.1.11
 
 - New setting `MoreThanOneVisitADay`: go to the Tech Company as many times a day as you like. It's off until you turn it on.
