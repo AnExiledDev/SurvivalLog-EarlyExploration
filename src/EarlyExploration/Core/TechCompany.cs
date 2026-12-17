@@ -63,3 +63,24 @@ public sealed class FirstSeen<T>
         return current;
     }
 }
+
+/// <summary>
+/// Remembers the tables and settings of the last Tech Company write, so it only runs again when a setting changes or
+/// the game changes a table. The game builds its tables at start (the web UI's start-up retry builds new ones), and
+/// a mod pack can put rows into them later (ConfigManager.ModPutDialogueConditionSet and the like). A table's address
+/// tells a new table apart, and its version, which goes up on every add, overwrite and removal, tells a changed one.
+/// </summary>
+public sealed class TableStamp
+{
+    private (long SettingsTable, int SettingsVersion, long ConditionTable, int ConditionVersion, bool ManyVisits, bool NoBadge) _written;
+    private bool _hasWritten;
+
+    public bool IsWritten(long settingsTable, int settingsVersion, long conditionTable, int conditionVersion, bool manyVisits, bool noBadge) =>
+        _hasWritten && _written == (settingsTable, settingsVersion, conditionTable, conditionVersion, manyVisits, noBadge);
+
+    public void Written(long settingsTable, int settingsVersion, long conditionTable, int conditionVersion, bool manyVisits, bool noBadge)
+    {
+        _written = (settingsTable, settingsVersion, conditionTable, conditionVersion, manyVisits, noBadge);
+        _hasWritten = true;
+    }
+}

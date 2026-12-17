@@ -86,4 +86,36 @@ public class TechCompanyTests
 
         Assert.Equal(new[] { TechCompany.BadgeItemId }, seen.Remember(2, new List<int> { TechCompany.BadgeItemId }));
     }
+
+    [Fact]
+    public void The_tech_company_entries_are_written_on_the_first_check()
+    {
+        Assert.False(new TableStamp().IsWritten(100, 1, 200, 1, manyVisits: false, noBadge: false));
+    }
+
+    [Fact]
+    public void Nothing_is_written_again_while_the_tables_and_settings_stay_the_same()
+    {
+        var stamp = new TableStamp();
+
+        stamp.Written(100, 1, 200, 1, manyVisits: true, noBadge: false);
+
+        Assert.True(stamp.IsWritten(100, 1, 200, 1, manyVisits: true, noBadge: false));
+    }
+
+    [Theory]
+    [InlineData(101, 1, 200, 1, true, false)]
+    [InlineData(100, 2, 200, 1, true, false)]
+    [InlineData(100, 1, 201, 1, true, false)]
+    [InlineData(100, 1, 200, 2, true, false)]
+    [InlineData(100, 1, 200, 1, false, false)]
+    [InlineData(100, 1, 200, 1, true, true)]
+    public void A_new_or_changed_table_or_a_changed_setting_writes_the_entries_again(long settingsTable, int settingsVersion, long conditionTable, int conditionVersion, bool manyVisits, bool noBadge)
+    {
+        var stamp = new TableStamp();
+
+        stamp.Written(100, 1, 200, 1, manyVisits: true, noBadge: false);
+
+        Assert.False(stamp.IsWritten(settingsTable, settingsVersion, conditionTable, conditionVersion, manyVisits, noBadge));
+    }
 }

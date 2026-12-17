@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.15
+
+- Small speed up: the Tech Company settings are now written into the game only when you change them, not every second.
+- Made for Survival Log 1.2.24330.
+
 ## 0.1.14
 
 - The game now opens the Abandoned Hospital on day 32, and the `AbandonedHospital` setting now says so. A later day still keeps it closed until then.
@@ -22,6 +27,10 @@
 - New setting `MoreThanOneVisitADay`: go to the Tech Company as many times a day as you like. It's off until you turn it on.
 - New setting `NoBadge`: the turnstiles in the Tech Company open without a Staff Badge, in story and endless runs. It's off until you turn it on.
 - Made for Survival Log 1.1.21671.
+
+## 0.1.10
+
+- Never released. Its two Tech Company settings came out in 0.1.11.
 
 ## 0.1.9
 
