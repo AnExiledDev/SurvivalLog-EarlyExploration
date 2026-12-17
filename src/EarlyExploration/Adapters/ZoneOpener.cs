@@ -20,7 +20,8 @@ namespace EarlyExploration.Adapters;
 /// way the story event would, and they are saved with the run. The way out is the game's Noisemaker event, which
 /// gives the front door its trip option; it is started on the earliest open day (see ExploreStart), along with the
 /// workbench repair a Noisemaker needs (see WorkbenchStart). Endless, challenge and tutorial runs get the game's
-/// day locks back. Each day lock is reported to Mod Manager when it changes, and one back at the game's counts as put
+/// day locks back, and so do the Veteran's and the cat's runs (see ZonePlan.UsesSettings). The Outskirts Supply Base
+/// only follows its setting in saves on the Winter Rules (see ZonePlan.ForSave). Each day lock is reported to Mod Manager when it changes, and one back at the game's counts as put
 /// back. The same check keeps the Tech Company settings in the tables (see TechCompanyLimits).
 /// </summary>
 public sealed class ZoneOpener : MonoBehaviour
@@ -81,9 +82,11 @@ public sealed class ZoneOpener : MonoBehaviour
             return;
         }
 
+        var openDays = ZonePlan.ForSave(OpenDays, run.IsWinterSave);
+
         foreach (var zone in Zones.All)
         {
-            if (!OpenDays.TryGetValue(zone.MapPointId, out var setting)) continue;
+            if (!openDays.TryGetValue(zone.MapPointId, out var setting)) continue;
 
             if (!mapPoints.TryGetValue(zone.MapPointId, out var mapPoint) || mapPoint == null)
             {
@@ -105,19 +108,20 @@ public sealed class ZoneOpener : MonoBehaviour
 
         if (run.Kind != RunKind.Story) return;
 
-        StartWorkbenchRepair(run);
-        StartExploreEvent(run, configs!);
+        var earliest = ExploreStart.EarliestOpenDay(openDays.Values);
+
+        StartWorkbenchRepair(run, earliest);
+        StartExploreEvent(run, configs!, earliest);
     }
 
     /// <summary>
     /// Gives the workbench manual's reward on the earliest open day, so the workbench can be repaired and a
     /// Noisemaker made (see WorkbenchStart). The reward adds WorkDeskBook first thing, so it runs once per run, and it is tried at most once per load.
     /// </summary>
-    private void StartWorkbenchRepair(Run run)
+    private void StartWorkbenchRepair(Run run, int? earliest)
     {
         if (run is not { Tags: { } tags, Clock: { } clock, Rewards: { } rewards }) return;
 
-        var earliest = ExploreStart.EarliestOpenDay(OpenDays.Values);
         var clockDay = clock.GetDay();
         var isAfterDisaster = clock.WorldStateType != WorldStateType.PreDisaster;
         var hasManual = tags.HasTag(WorkbenchStart.ManualTag);
@@ -143,7 +147,7 @@ public sealed class ZoneOpener : MonoBehaviour
     /// its own copy and the game refuses the others, so each is tried until one starts. Its day condition is lowered
     /// only for the call and put straight back, so no other run sees the change.
     /// </summary>
-    private void StartExploreEvent(Run run, ConfigManager configs)
+    private void StartExploreEvent(Run run, ConfigManager configs, int? earliest)
     {
         if (run is not { Tags: { } tags, Clock: { } clock, Events: { } events }) return;
 
@@ -170,7 +174,6 @@ public sealed class ZoneOpener : MonoBehaviour
             return;
         }
 
-        var earliest = ExploreStart.EarliestOpenDay(OpenDays.Values);
         var clockDay = clock.GetDay();
         var isAfterDisaster = clock.WorldStateType != WorldStateType.PreDisaster;
         var canExplore = tags.HasTag(ExploreStart.CanExploreTag);
@@ -275,11 +278,11 @@ public sealed class ZoneOpener : MonoBehaviour
         /// <summary>A story run (casual included): zones open on their set days.</summary>
         Story,
 
-        /// <summary>Endless, challenge or tutorial: the game's day locks are put back.</summary>
+        /// <summary>Endless, challenge, tutorial, or the Veteran's or the cat's story: the game's day locks are put back.</summary>
         Other,
     }
 
-    private readonly record struct Run(RunKind Kind, TagManager? Tags = null, GameTimeManager? Clock = null, DynamicEventManager? Events = null, RewardSetManager? Rewards = null);
+    private readonly record struct Run(RunKind Kind, TagManager? Tags = null, GameTimeManager? Clock = null, DynamicEventManager? Events = null, RewardSetManager? Rewards = null, bool IsWinterSave = false);
 
     private static Run CurrentRun()
     {
@@ -291,12 +294,12 @@ public sealed class ZoneOpener : MonoBehaviour
 
         if (world == null || !world.IsUpdate || save == null) return new Run(RunKind.Loading);
 
-        if (world.GameModeKey != GameMode.Default || save.EndlessActive || save.ChallengeTargetId > 0) return new Run(RunKind.Other);
+        if (world.GameModeKey != GameMode.Default || save.EndlessActive || save.ChallengeTargetId > 0 || !ZonePlan.UsesSettings(save.PlayerSelectId)) return new Run(RunKind.Other);
 
         var tags = world._TagManager;
         var clock = world._GameTimeManager;
 
-        return tags == null || clock == null ? new Run(RunKind.Loading) : new Run(RunKind.Story, tags, clock, world._DynamicEventManager, world._RewardSetManager);
+        return tags == null || clock == null ? new Run(RunKind.Loading) : new Run(RunKind.Story, tags, clock, world._DynamicEventManager, world._RewardSetManager, GameKey.IsCurrentWinterSave);
     }
 
     private void ReportOnce(string key, string message, bool isError)

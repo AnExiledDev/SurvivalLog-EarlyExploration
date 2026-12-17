@@ -5,6 +5,9 @@ namespace EarlyExploration.Tests;
 
 public class ZonePlanTests
 {
+    private const int Base = 1006;
+    private const int Supermarket = 1004;
+
     [Fact]
     public void Day_one_clears_the_day_lock_so_the_zone_opens_on_the_first_day_after_the_disaster()
     {
@@ -93,6 +96,55 @@ public class ZonePlanTests
         Assert.True(reports.IsChange(row: 8, value: 0));
         Assert.True(reports.IsChange(row: 7, value: 4));
         Assert.False(reports.IsChange(row: 7, value: 4));
+    }
+
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    [InlineData(3)]
+    public void The_settings_apply_to_the_three_story_characters(int playerSelectId)
+    {
+        Assert.True(ZonePlan.UsesSettings(playerSelectId));
+    }
+
+    [Theory]
+    [InlineData(4)]
+    [InlineData(5)]
+    public void The_veteran_and_the_cat_open_zones_through_their_own_plan_so_their_runs_are_left_alone(int playerSelectId)
+    {
+        // The Veteran's map follows his Combat Plan (VetPlanProgress), and an early Supermarket_Open stops his event 71025.
+        Assert.False(ZonePlan.UsesSettings(playerSelectId));
+    }
+
+    [Fact]
+    public void In_an_autumn_rules_save_the_base_keeps_the_game_rule_and_the_other_zones_keep_their_days()
+    {
+        var settings = new Dictionary<int, int> { [Base] = 3, [Supermarket] = 6 };
+
+        var openDays = ZonePlan.ForSave(settings, isWinterSave: false);
+
+        Assert.Equal(ZonePlan.GameRule, openDays[Base]);
+        Assert.Equal(6, openDays[Supermarket]);
+    }
+
+    [Fact]
+    public void In_a_winter_rules_save_the_base_opens_on_its_set_day()
+    {
+        var settings = new Dictionary<int, int> { [Base] = 3, [Supermarket] = 6 };
+
+        Assert.Equal(3, ZonePlan.ForSave(settings, isWinterSave: true)[Base]);
+    }
+
+    [Fact]
+    public void A_base_only_setting_starts_no_workbench_repair_or_noisemaker_event_in_an_autumn_rules_save()
+    {
+        var settings = Zones.All.ToDictionary(zone => zone.MapPointId, zone => zone.MapPointId == Base ? 1 : ZonePlan.GameRule);
+
+        var earliest = ExploreStart.EarliestOpenDay(ZonePlan.ForSave(settings, isWinterSave: false).Values);
+
+        Assert.Null(earliest);
+        Assert.False(WorkbenchStart.ShouldStart(earliest, isAfterDisaster: true, clockDay: 0, hasManual: false, isFixed: false, triedThisLoad: false));
+        Assert.Equal(1, ExploreStart.EarliestOpenDay(ZonePlan.ForSave(settings, isWinterSave: true).Values));
     }
 
     [Fact]

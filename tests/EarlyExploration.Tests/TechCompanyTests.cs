@@ -20,6 +20,13 @@ public class TechCompanyTests
     }
 
     [Fact]
+    public void More_visits_leaves_the_outskirts_supply_base_once_a_day()
+    {
+        // The game's list since 1.2.
+        Assert.Equal("1006", TechCompany.DailyOnceMaps("1003;1006", manyVisits: true));
+    }
+
+    [Fact]
     public void With_the_setting_off_the_list_is_the_games()
     {
         Assert.Equal("1005; 1003", TechCompany.DailyOnceMaps("1005; 1003", manyVisits: false));

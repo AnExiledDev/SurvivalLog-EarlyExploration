@@ -7,7 +7,7 @@ namespace EarlyExploration.Core;
 /// <summary>
 /// The two Tech Company limits players asked to turn off. The once a day limit is ExploreManager.IsDailyOnceMap: a
 /// trip is refused ("You have already been here today") when the map id is in GlobalSetting Explore_DailyOnceMaps
-/// (Params3, ids split on ';', "1003" in the game's table) and was entered on this clock day. The game applies it in
+/// (Params3, ids split on ';', "1003;1006" in the game's table: the Outskirts Supply Base is the other) and was entered on this clock day. The game applies it in
 /// story runs and casual endless, not in pure endless. The turnstiles in the lobby (furniture 90113, button 1872) check condition set
 /// 9346, whose BagRequire is the Staff Badge (42047); an empty BagRequire passes. Swiping only sets the turnstiles to Open (action 1945); the badge is not used up.
 /// </summary>

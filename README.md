@@ -2,20 +2,21 @@
 
 Lets you pick the day each exploration zone opens after the disaster, as early as day one. A fresh install changes nothing: every zone opens when it normally does until you set its day (`1` is the first day after the disaster).
 
-In Survival Log the places you can explore after the disaster open slowly: the Hardware Store on day 5, the others only once the story gets there. Early Exploration gives each zone its own setting for the day it opens.
+In Survival Log the places you can explore after the disaster open slowly: the Hardware Store on day 5, the Abandoned Hospital on day 32, the Outskirts Supply Base on day 55 in saves on the Winter Rules, and the others only once the story gets there. Early Exploration gives each zone its own setting for the day it opens.
 
 ## Features
 
-- **Every zone from day one**: set them all to 1 and the Hardware Store, Deserted Supermarket, Abandoned School, Abandoned Hospital and Tech Company are open on the exploration map from the first day after the disaster.
+- **Every zone from day one**: set them all to 1 and the Hardware Store, Deserted Supermarket, Abandoned School, Abandoned Hospital and Tech Company are open on the exploration map from the first day after the disaster. In saves on the Winter Rules, so is the Outskirts Supply Base.
 - **A day for each zone**: each zone has its own setting for the day it opens. Pick a day later than it normally opens and the zone stays closed until then.
 - **0 changes nothing**: leave a zone at 0, the default, and it opens when it normally does.
 - **Story locks are lifted**: a zone the story would open later opens on your day instead. It is opened the same way the story would open it, so it stays open in your save.
 - **Leave the shelter early**: normally you can't leave the shelter until the "Exploration Tool" story event on day 8, where you learn to make a Noisemaker. That event now starts on the first day any zone opens. You need the workbench to make a Noisemaker, so the "Repair Workbench" event starts that day too, as if you had found the workbench manual. Repair the workbench, make a Noisemaker and head out.
 - **Trips don't change**: travel time and the items a trip needs (such as a Noisemaker) are the same as normal.
+- **Outskirts Supply Base**: the base the day 55 text message tells you about opens on your day too, but only in saves on the Winter Rules. You still need a Stun Grenade to blow open its entrance, and you can still go only once a day.
 - **Tech Company more than once a day** (off by default): turn on `MoreThanOneVisitADay` and you can go back to the Tech Company the same day.
 - **No Staff Badge** (off by default): turn on `NoBadge` and the turnstiles in the Tech Company open without a Staff Badge.
 
-Before the disaster nothing changes. The zone days don't apply to endless and challenge runs. The two Tech Company settings work in every run.
+Before the disaster nothing changes. The zone days don't apply to endless and challenge runs. They don't change the Veteran's runs either, since his zones open through his Combat Plan. The two Tech Company settings work in every run.
 
 Every config setting is explained in English and Simplified Chinese.
 
@@ -25,10 +26,11 @@ Every config setting is explained in English and Simplified Chinese.
 - Story events that would have opened a zone still play when the story reaches them.
 - Setting a zone back to 0 brings back its normal opening day, but a story lock this mod already lifted stays lifted in that save.
 - With `NoBadge` on, the turnstiles' tip still tells you to swipe a badge.
+- The Outskirts Supply Base never opens in saves on the Autumn Rules, so its setting does nothing there.
 
 ## Requirements
 
-- Survival Log 1.2.24311. Built for this version. A game update can break it until the mod is updated.
+- Survival Log 1.2.24330. Built for this version. A game update can break it until the mod is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game.
 - **Exiled's Toolkit** 0.25.0 or newer, which applies settings changed on the Mod Manager's Mods screen without restarting the game. Early Exploration does not load without it.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.
@@ -53,7 +55,7 @@ Settings live in `BepInEx\config\com.dev.survivallog.earlyexploration.cfg`, crea
 
 Built against BepInEx `6.0.0-be.788`.
 
-Check `BepInEx\LogOutput.log` for `===== Early Exploration 0.1.12 started`, followed by a line listing each zone's open day and a line with the two Tech Company settings. Once a run has loaded, each zone logs the day it opens on, `opened, added ...` when its story lock is lifted, `gave the workbench manual's reward` when the workbench repair is started early, `started the Noisemaker event` when the way out is opened early, and a `Tech Company:` line when one of its settings takes effect. The same lines are in `BepInEx\early-exploration.log`, which survives restarts. Once it passes 1 MB, it is renamed to `early-exploration.log.1` and a new one is started.
+Check `BepInEx\LogOutput.log` for `===== Early Exploration 0.1.14 started`, followed by a line listing each zone's open day and a line with the two Tech Company settings. Once a run has loaded, each zone logs the day it opens on, `opened, added ...` when its story lock is lifted, `gave the workbench manual's reward` when the workbench repair is started early, `started the Noisemaker event` when the way out is opened early, and a `Tech Company:` line when one of its settings takes effect. The same lines are in `BepInEx\early-exploration.log`, which survives restarts. Once it passes 1 MB, it is renamed to `early-exploration.log.1` and a new one is started.
 
 ## Feedback and bug reports
 

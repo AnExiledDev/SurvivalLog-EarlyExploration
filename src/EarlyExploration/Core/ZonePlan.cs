@@ -23,6 +23,26 @@ public static class ZonePlan
     public static bool IsOpenDay(int openDay, bool isAfterDisaster, int clockDay) =>
         openDay > GameRule && isAfterDisaster && clockDay + 1 >= openDay;
 
+    private const int Veteran = 4;
+    private const int Cat = 5;
+
+    /// <summary>
+    /// Whether the zone settings apply to a run with this protagonist (the save's PlayerSelectId). The Veteran's map
+    /// follows his Combat Plan (VetPlanProgress.TryExploreOpen) and the cat's follows CatExploreEntryRule. The tags this
+    /// mod adds would open the Veteran's stops out of order and can stop his story events (event 71025 waits for
+    /// Supermarket_Open to be missing), so their runs keep the game's rules.
+    /// </summary>
+    public static bool UsesSettings(int playerSelectId) => playerSelectId is not (Veteran or Cat);
+
+    /// <summary>
+    /// Each zone's setting for a story run in this save. A zone the game only opens on the Winter Rules keeps the game's
+    /// rule in an Autumn Rules save, so its setting can't open it there or start the way out early.
+    /// </summary>
+    public static IReadOnlyDictionary<int, int> ForSave(IReadOnlyDictionary<int, int> settings, bool isWinterSave) =>
+        Zones.All
+            .Where(zone => settings.ContainsKey(zone.MapPointId))
+            .ToDictionary(zone => zone.MapPointId, zone => !zone.IsWinterOnly || isWinterSave ? settings[zone.MapPointId] : GameRule);
+
     /// <summary>The zone's unlock tags the run does not have yet, each once.</summary>
     public static IReadOnlyList<string> MissingTags(IEnumerable<string?> zoneTags, Func<string, bool> hasTag) =>
         zoneTags.Where(tag => !string.IsNullOrEmpty(tag)).Select(tag => tag!).Distinct().Where(tag => !hasTag(tag)).ToList();

@@ -11,14 +11,19 @@ Each setting is the day the zone opens on the exploration map. Days count the wa
 | `HardwareStore` | `0` | Hardware Store | Day 5 |
 | `DesertedSupermarket` | `0` | Deserted Supermarket | Through the story, not before day 5 |
 | `AbandonedSchool` | `0` | Abandoned School | Through the story |
-| `AbandonedHospital` | `0` | Abandoned Hospital | Through the story |
+| `AbandonedHospital` | `0` | Abandoned Hospital | Day 32 |
 | `TechCompany` | `0` | Tech Company | Through the story |
+| `OutskirtsSupplyBase` | `0` | Outskirts Supply Base | Day 55, only in saves on the Winter Rules |
 
 A zone the story opens is opened on your day, even if the story hasn't got there yet. If you pick a day later than the zone normally opens, it stays closed until that day, even after the story has opened it.
 
 Opening a zone early doesn't change what a trip there needs. The travel time and any items you must bring are the same as normal.
 
 Setting a zone back to `0` brings back its normal opening day, but a story lock this mod already lifted in a save stays lifted.
+
+The Outskirts Supply Base never opens in saves on the Autumn Rules, so `OutskirtsSupplyBase` does nothing there. You can still go there only once a day.
+
+The zone settings don't change the Veteran's runs, since his zones open through his Combat Plan. They don't apply to endless and challenge runs either.
 
 ## TechCompany
 
