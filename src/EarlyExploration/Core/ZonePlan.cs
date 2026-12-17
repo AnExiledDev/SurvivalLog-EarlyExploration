@@ -27,21 +27,41 @@ public static class ZonePlan
     private const int Cat = 5;
 
     /// <summary>
-    /// Whether the zone settings apply to a run with this protagonist (the save's PlayerSelectId). The Veteran's map
-    /// follows his Combat Plan (VetPlanProgress.TryExploreOpen) and the cat's follows CatExploreEntryRule. The tags this
-    /// mod adds would open the Veteran's stops out of order and can stop his story events (event 71025 waits for
-    /// Supermarket_Open to be missing), so their runs keep the game's rules.
+    /// Whether the zone settings apply to a run with this protagonist (the save's PlayerSelectId). The cat's map follows
+    /// CatExploreEntryRule, which none of the zone tags change, so the cat's runs keep the game's rules.
     /// </summary>
-    public static bool UsesSettings(int playerSelectId) => playerSelectId is not (Veteran or Cat);
+    public static bool UsesSettings(int playerSelectId) => playerSelectId != Cat;
+
+    /// <summary>Whether the run is the Veteran's, whose zones open through his Combat Plan (see Zones).</summary>
+    public static bool IsVeteran(int playerSelectId) => playerSelectId == Veteran;
 
     /// <summary>
     /// Each zone's setting for a story run in this save. A zone the game only opens on the Winter Rules keeps the game's
-    /// rule in an Autumn Rules save, so its setting can't open it there or start the way out early.
+    /// rule in an Autumn Rules save, so its setting can't open it there or start the way out early. On the Veteran's run
+    /// a zone with no Combat Plan tag keeps the game's rule in any save.
     /// </summary>
-    public static IReadOnlyDictionary<int, int> ForSave(IReadOnlyDictionary<int, int> settings, bool isWinterSave) =>
+    public static IReadOnlyDictionary<int, int> ForSave(IReadOnlyDictionary<int, int> settings, bool isWinterSave, bool isVeteran = false) =>
         Zones.All
             .Where(zone => settings.ContainsKey(zone.MapPointId))
-            .ToDictionary(zone => zone.MapPointId, zone => !zone.IsWinterOnly || isWinterSave ? settings[zone.MapPointId] : GameRule);
+            .ToDictionary(zone => zone.MapPointId, zone => KeepsGameRule(zone, isWinterSave, isVeteran) ? GameRule : settings[zone.MapPointId]);
+
+    private static bool KeepsGameRule(Zone zone, bool isWinterSave, bool isVeteran) =>
+        isVeteran ? zone.VeteranTag == null : zone.IsWinterOnly && !isWinterSave;
+
+    /// <summary>
+    /// The tags that open a zone: the map point's UnlockTag and its condition set's EventTags, the same ones the story
+    /// event adds. On the Veteran's run his Combat Plan tag for the zone is added too, since his map reads that one.
+    /// </summary>
+    public static IEnumerable<string?> OpenTags(Zone zone, string? unlockTag, IEnumerable<string?> eventTags, bool isVeteran)
+    {
+        var tags = new List<string?> { unlockTag };
+
+        tags.AddRange(eventTags);
+
+        if (isVeteran) tags.Add(zone.VeteranTag);
+
+        return tags;
+    }
 
     /// <summary>The zone's unlock tags the run does not have yet, each once.</summary>
     public static IReadOnlyList<string> MissingTags(IEnumerable<string?> zoneTags, Func<string, bool> hasTag) =>

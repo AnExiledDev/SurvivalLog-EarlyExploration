@@ -21,7 +21,7 @@ A fresh install changes nothing. Every zone opens when it normally does until yo
 [*][b]Tech Company more than once a day[/b] (off by default): turn it on and you can go back to the Tech Company the same day.[/*]
 [*][b]No Staff Badge[/b] (off by default): turn it on and the turnstiles in the Tech Company open without a Staff Badge.[/*]
 [/list]
-Before the disaster nothing changes. The zone days don't apply to endless and challenge runs. They don't change the Veteran's runs either, since his zones open through his Combat Plan. The two Tech Company settings work in every run.
+Before the disaster nothing changes. The zone days don't apply to endless and challenge runs, or to the Kitten's runs. They work for the Veteran too, with a few differences. His zones normally open through his Combat Plan, so a later day can't keep one closed for him. The Outskirts Supply Base still opens only through his story, since opening it early would skip the Anti-Jamming Module part. He can leave the shelter from the start, so the Exploration Tool and Repair Workbench events aren't started for him. The two Tech Company settings work in every run.
 
 Every setting is explained in English and Chinese.
 
@@ -85,7 +85,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-EarlyExpl
 [*][b]科技公司一天可去多次[/b]（默认关闭）：开启后，同一天可以再去科技公司。[/*]
 [*][b]不用工牌[/b]（默认关闭）：开启后，科技公司的闸机不用工牌也能开启。[/*]
 [/list]
-灾难发生前一切照旧。地点开放天数不影响无尽模式和挑战模式，也不影响退伍军人的存档，他的地点随「作战计划」开放。两项科技公司设置在所有模式下都有效。
+灾难发生前一切照旧。地点开放天数不影响无尽模式、挑战模式和小猫的存档。退伍军人的存档也适用，但有几点不同。他的地点平时随「作战计划」开放，所以设得更晚也不会让地点保持关闭。城郊装备基地仍然只随他的剧情开放，因为提前开放会跳过「取抗干扰模块」那段剧情。他一开始就能出门，所以不会为他触发「探索工具」和「修理工作台」事件。两项科技公司设置在所有模式下都有效。
 
 每项设置都有中英文说明。
 

@@ -16,7 +16,7 @@ In Survival Log the places you can explore after the disaster open slowly: the H
 - **Tech Company more than once a day** (off by default): turn on `MoreThanOneVisitADay` and you can go back to the Tech Company the same day.
 - **No Staff Badge** (off by default): turn on `NoBadge` and the turnstiles in the Tech Company open without a Staff Badge.
 
-Before the disaster nothing changes. The zone days don't apply to endless and challenge runs. They don't change the Veteran's runs either, since his zones open through his Combat Plan. The two Tech Company settings work in every run.
+Before the disaster nothing changes. The zone days don't apply to endless and challenge runs, or to the Kitten's runs. They work for the Veteran too, with a few differences. His zones normally open through his Combat Plan, so a later day can't keep one closed for him. The Outskirts Supply Base still opens only through his story, since opening it early would skip the Anti-Jamming Module part. He can leave the shelter from the start, so the Exploration Tool and Repair Workbench events aren't started for him. The two Tech Company settings work in every run.
 
 Every config setting is explained in English and Simplified Chinese.
 

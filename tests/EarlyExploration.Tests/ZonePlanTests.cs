@@ -102,18 +102,78 @@ public class ZonePlanTests
     [InlineData(1)]
     [InlineData(2)]
     [InlineData(3)]
-    public void The_settings_apply_to_the_three_story_characters(int playerSelectId)
+    [InlineData(4)]
+    public void The_settings_apply_to_the_three_story_characters_and_the_veteran(int playerSelectId)
     {
         Assert.True(ZonePlan.UsesSettings(playerSelectId));
     }
 
-    [Theory]
-    [InlineData(4)]
-    [InlineData(5)]
-    public void The_veteran_and_the_cat_open_zones_through_their_own_plan_so_their_runs_are_left_alone(int playerSelectId)
+    [Fact]
+    public void The_cats_run_is_left_alone()
     {
-        // The Veteran's map follows his Combat Plan (VetPlanProgress), and an early Supermarket_Open stops his event 71025.
-        Assert.False(ZonePlan.UsesSettings(playerSelectId));
+        // The cat's map follows CatExploreEntryRule, which none of these tags open.
+        Assert.False(ZonePlan.UsesSettings(5));
+    }
+
+    [Theory]
+    [InlineData(4, true)]
+    [InlineData(1, false)]
+    [InlineData(5, false)]
+    public void Only_the_veterans_run_counts_as_his(int playerSelectId, bool expected)
+    {
+        Assert.Equal(expected, ZonePlan.IsVeteran(playerSelectId));
+    }
+
+    [Theory]
+    [InlineData(1000, "TAG_VET_SCOUTED_rh")]
+    [InlineData(1004, "Supermarket_Open")]
+    [InlineData(1002, "School_Open")]
+    [InlineData(1005, "Hospital_Open")]
+    [InlineData(1003, "Office_Open")]
+    public void On_the_veterans_run_a_zone_opens_with_his_combat_plan_tag(int mapPointId, string planTag)
+    {
+        // His map lists a zone only once its Combat Plan station is ready (VetPlanProgress.TryExploreOpen, MarkerState),
+        // so the map point's own tags alone don't open it for him.
+        var zone = Zones.All.Single(z => z.MapPointId == mapPointId);
+
+        var tags = ZonePlan.OpenTags(zone, unlockTag: null, eventTags: Array.Empty<string?>(), isVeteran: true);
+
+        Assert.Contains(planTag, tags);
+    }
+
+    [Fact]
+    public void The_other_characters_get_only_the_map_points_tags()
+    {
+        // Hospital_Open starts their hospital story events (13057, 13102), so only the map tag may be added for them.
+        var hospital = Zones.All.Single(z => z.MapPointId == 1005);
+
+        var tags = ZonePlan.OpenTags(hospital, "Hospital_MapOpen", new string?[] { "Hospital_MapOpen" }, isVeteran: false);
+
+        Assert.Equal(new[] { "Hospital_MapOpen" }, ZonePlan.MissingTags(tags, _ => false));
+    }
+
+    [Fact]
+    public void On_the_veterans_run_the_map_points_tags_are_still_added()
+    {
+        var hospital = Zones.All.Single(z => z.MapPointId == 1005);
+
+        var tags = ZonePlan.OpenTags(hospital, "Hospital_MapOpen", new string?[] { "Hospital_MapOpen" }, isVeteran: true);
+
+        Assert.Equal(new[] { "Hospital_MapOpen", "Hospital_Open" }, ZonePlan.MissingTags(tags, _ => false));
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void On_the_veterans_run_the_base_keeps_the_game_rule_in_any_save(bool isWinterSave)
+    {
+        // An early MilitaryBase_Open skips his anti-jamming module story (VetCityMap.BaseSeen, event 71946).
+        var settings = new Dictionary<int, int> { [Base] = 3, [Supermarket] = 6 };
+
+        var openDays = ZonePlan.ForSave(settings, isWinterSave, isVeteran: true);
+
+        Assert.Equal(ZonePlan.GameRule, openDays[Base]);
+        Assert.Equal(6, openDays[Supermarket]);
     }
 
     [Fact]

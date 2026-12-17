@@ -20,8 +20,9 @@ namespace EarlyExploration.Adapters;
 /// way the story event would, and they are saved with the run. The way out is the game's Noisemaker event, which
 /// gives the front door its trip option; it is started on the earliest open day (see ExploreStart), along with the
 /// workbench repair a Noisemaker needs (see WorkbenchStart). Endless, challenge and tutorial runs get the game's
-/// day locks back, and so do the Veteran's and the cat's runs (see ZonePlan.UsesSettings). The Outskirts Supply Base
-/// only follows its setting in saves on the Winter Rules (see ZonePlan.ForSave). Each day lock is reported to Mod Manager when it changes, and one back at the game's counts as put
+/// day locks back, and so does the cat's run (see ZonePlan.UsesSettings). On the Veteran's run each zone also gets its
+/// Combat Plan tag, the base keeps the game's rule, and the way out is left alone (see Zones and Check). The Outskirts
+/// Supply Base only follows its setting in saves on the Winter Rules (see ZonePlan.ForSave). Each day lock is reported to Mod Manager when it changes, and one back at the game's counts as put
 /// back. The same check keeps the Tech Company settings in the tables (see TechCompanyLimits).
 /// </summary>
 public sealed class ZoneOpener : MonoBehaviour
@@ -82,7 +83,7 @@ public sealed class ZoneOpener : MonoBehaviour
             return;
         }
 
-        var openDays = ZonePlan.ForSave(OpenDays, run.IsWinterSave);
+        var openDays = ZonePlan.ForSave(OpenDays, run.IsWinterSave, run.IsVeteran);
 
         foreach (var zone in Zones.All)
         {
@@ -103,10 +104,12 @@ public sealed class ZoneOpener : MonoBehaviour
 
             if (condition != null) SetDayGate(zone, conditionId, condition, openDay);
 
-            if (run is { Tags: { } tags, Clock: { } clock } && ZonePlan.IsOpenDay(openDay, clock.WorldStateType != WorldStateType.PreDisaster, clock.GetDay())) LiftStoryLock(zone, tags, mapPoint, condition);
+            if (run is { Tags: { } tags, Clock: { } clock } && ZonePlan.IsOpenDay(openDay, clock.WorldStateType != WorldStateType.PreDisaster, clock.GetDay())) LiftStoryLock(zone, tags, mapPoint, condition, run.IsVeteran);
         }
 
-        if (run.Kind != RunKind.Story) return;
+        // The Veteran's opening (reward set 72541) gives CanExplore, and his workbench has its own repair (reward set
+        // 72645), so the Noisemaker event and the workbench manual are for the other characters only.
+        if (run.Kind != RunKind.Story || run.IsVeteran) return;
 
         var earliest = ExploreStart.EarliestOpenDay(openDays.Values);
 
@@ -249,15 +252,16 @@ public sealed class ZoneOpener : MonoBehaviour
         else Claims.Wrote(Plugin.Guid, table, conditionId, field, value);
     }
 
-    private static void LiftStoryLock(Zone zone, TagManager tags, Config_MapPoint mapPoint, Config_ConditionSet? condition)
+    private static void LiftStoryLock(Zone zone, TagManager tags, Config_MapPoint mapPoint, Config_ConditionSet? condition, bool isVeteran)
     {
-        var zoneTags = new List<string?> { mapPoint._UnlockTag_k__BackingField };
+        var eventTags = new List<string?>();
 
-        if (condition?._EventTag_k__BackingField is { } eventTags)
+        if (condition?._EventTag_k__BackingField is { } gameEventTags)
         {
-            foreach (var tag in eventTags) zoneTags.Add(tag);
+            foreach (var tag in gameEventTags) eventTags.Add(tag);
         }
 
+        var zoneTags = ZonePlan.OpenTags(zone, mapPoint._UnlockTag_k__BackingField, eventTags, isVeteran);
         var missing = ZonePlan.MissingTags(zoneTags, tags.HasTag);
 
         if (missing.Count == 0) return;
@@ -275,14 +279,14 @@ public sealed class ZoneOpener : MonoBehaviour
         /// <summary>No run loaded yet, or one still loading: the tables are left as they are.</summary>
         Loading,
 
-        /// <summary>A story run (casual included): zones open on their set days.</summary>
+        /// <summary>A story run (casual included, the Veteran's too): zones open on their set days.</summary>
         Story,
 
-        /// <summary>Endless, challenge, tutorial, or the Veteran's or the cat's story: the game's day locks are put back.</summary>
+        /// <summary>Endless, challenge, tutorial, or the cat's story: the game's day locks are put back.</summary>
         Other,
     }
 
-    private readonly record struct Run(RunKind Kind, TagManager? Tags = null, GameTimeManager? Clock = null, DynamicEventManager? Events = null, RewardSetManager? Rewards = null, bool IsWinterSave = false);
+    private readonly record struct Run(RunKind Kind, TagManager? Tags = null, GameTimeManager? Clock = null, DynamicEventManager? Events = null, RewardSetManager? Rewards = null, bool IsWinterSave = false, bool IsVeteran = false);
 
     private static Run CurrentRun()
     {
@@ -299,7 +303,7 @@ public sealed class ZoneOpener : MonoBehaviour
         var tags = world._TagManager;
         var clock = world._GameTimeManager;
 
-        return tags == null || clock == null ? new Run(RunKind.Loading) : new Run(RunKind.Story, tags, clock, world._DynamicEventManager, world._RewardSetManager, GameKey.IsCurrentWinterSave);
+        return tags == null || clock == null ? new Run(RunKind.Loading) : new Run(RunKind.Story, tags, clock, world._DynamicEventManager, world._RewardSetManager, GameKey.IsCurrentWinterSave, ZonePlan.IsVeteran(save.PlayerSelectId));
     }
 
     private void ReportOnce(string key, string message, bool isError)

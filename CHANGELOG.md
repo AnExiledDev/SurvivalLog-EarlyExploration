@@ -4,7 +4,8 @@
 
 - The game now opens the Abandoned Hospital on day 32, and the `AbandonedHospital` setting now says so. A later day still keeps it closed until then.
 - New setting `OutskirtsSupplyBase`: pick the day the Outskirts Supply Base opens. It only works in saves on the Winter Rules, and it changes nothing until you set it.
-- The Veteran's runs are left alone. His zones open through his Combat Plan, and opening them early could break his story.
+- The zone settings now work for the Veteran. His Hardware Store, Deserted Supermarket, Abandoned School, Abandoned Hospital and Tech Company open on the day you set, if his Combat Plan hasn't opened them first. His Outskirts Supply Base still opens through his story, since opening it early would skip the Anti-Jamming Module part.
+- The Kitten's runs are left alone.
 - Made for Survival Log 1.2.24330.
 
 ## 0.1.13

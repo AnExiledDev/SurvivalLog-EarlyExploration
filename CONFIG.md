@@ -23,7 +23,9 @@ Setting a zone back to `0` brings back its normal opening day, but a story lock 
 
 The Outskirts Supply Base never opens in saves on the Autumn Rules, so `OutskirtsSupplyBase` does nothing there. You can still go there only once a day.
 
-The zone settings don't change the Veteran's runs, since his zones open through his Combat Plan. They don't apply to endless and challenge runs either.
+The zone settings work for the Veteran too. His zones normally open through his Combat Plan (the Hardware Store once his Drone has scouted it), and a day you set opens them then if his Combat Plan hasn't yet. A later day can't keep one closed for him, since his trips skip the day check. `OutskirtsSupplyBase` doesn't change his runs: the base opens through his story, and opening it early would skip the Anti-Jamming Module part. The Exploration Tool and Repair Workbench events aren't started for him, since he can leave the shelter from the start.
+
+The zone settings don't apply to endless and challenge runs, or to the Kitten's runs.
 
 ## TechCompany
 
