@@ -2,6 +2,8 @@ using System.Collections.Generic;
 
 namespace EarlyExploration.Core;
 
+// text-rules: the zone names and rules here go only into the config descriptions Plugin binds, which keep both languages.
+
 /// <summary>
 /// One exploration zone on the post-disaster map: its map point id in the game's MapPoint table and its config key.
 /// <paramref name="IsWinterOnly"/> marks a zone the game only opens in saves on the Winter Rules.
