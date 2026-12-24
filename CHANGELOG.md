@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.16
+
+- The settings are now in Korean, Japanese, Russian and French too. These are machine translations. They need Exiled's Toolkit 0.47.0 or later.
+- Made for Survival Log 1.2.24806.
+
 ## 0.1.15
 
 - Small speed up: the Tech Company settings are now written into the game only when you change them, not every second.

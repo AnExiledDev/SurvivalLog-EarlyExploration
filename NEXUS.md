@@ -23,7 +23,7 @@ A fresh install changes nothing. Every zone opens when it normally does until yo
 [/list]
 Before the disaster nothing changes. The zone days don't apply to endless and challenge runs, or to the Kitten's runs. They work for the Veteran too, with a few differences. His zones normally open through his Combat Plan, so a later day can't keep one closed for him. The Outskirts Supply Base still opens only through his story, since opening it early would skip the Anti-Jamming Module part. He can leave the shelter from the start, so the Exploration Tool and Repair Workbench events aren't started for him. The two Tech Company settings work in every run.
 
-Every setting is explained in English and Chinese.
+Every setting is explained in English and Chinese. On Mod Manager's Mods screen, the settings show in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's Language setting.
 
 [size=5]Known issues[/size]
 [list]
@@ -38,7 +38,7 @@ Every setting is explained in English and Chinese.
 
 [size=5]Requirements[/size]
 [list]
-[*]Survival Log 1.2.24330. A game update can break it until the mod is updated.[/*]
+[*]Survival Log 1.2.24806. A game update can break it until the mod is updated.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]. Install it first.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.25.0 or newer, which applies settings changed on the Mod Manager's Mods screen without restarting the game. Early Exploration does not load without it.[/*]
 [*]Optional: [url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]. With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.[/*]
@@ -87,7 +87,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-EarlyExpl
 [/list]
 灾难发生前一切照旧。地点开放天数不影响无尽模式、挑战模式和小猫的存档。退伍军人的存档也适用，但有几点不同。他的地点平时随「作战计划」开放，所以设得更晚也不会让地点保持关闭。城郊装备基地仍然只随他的剧情开放，因为提前开放会跳过「取抗干扰模块」那段剧情。他一开始就能出门，所以不会为他触发「探索工具」和「修理工作台」事件。两项科技公司设置在所有模式下都有效。
 
-每项设置都有中英文说明。
+每项设置都有中英文说明。在 Mod Manager 的「模组」界面，设置支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。
 
 [size=5]已知问题[/size]
 [list]
@@ -101,7 +101,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-EarlyExpl
 
 [size=5]前置要求[/size]
 [list]
-[*]Survival Log 1.2.24330。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]Survival Log 1.2.24806。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]，请先安装。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.25.0 或更新版本，用于让在 Mod Manager 的「模组」界面改动的设置无需重启游戏即可生效。没有它，Early Exploration 无法加载。[/*]
 [*]可选：[url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]。装了它，可以在游戏里它的「模组」界面修改每项设置，并看到每项的说明，不用打开配置文件。[/*]
