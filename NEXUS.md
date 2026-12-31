@@ -23,7 +23,7 @@ A fresh install changes nothing. Every zone opens when it normally does until yo
 [/list]
 Before the disaster nothing changes. The zone days don't apply to endless and challenge runs, or to the Kitten's runs. They work for the Veteran too, with a few differences. His zones normally open through his Combat Plan, so a later day can't keep one closed for him. The Outskirts Supply Base still opens only through his story, since opening it early would skip the Anti-Jamming Module part. He can leave the shelter from the start, so the Exploration Tool and Repair Workbench events aren't started for him. The two Tech Company settings work in every run.
 
-Every setting is explained in English and Chinese. On Mod Manager's Mods screen, the settings show in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's Language setting.
+Every setting is explained in English and Chinese. On Mod Manager's Mods screen, the settings show in English, Chinese, Korean, Japanese, Russian, French and Spanish. Korean, Japanese, Russian, French and Spanish are machine translations and need Exiled's Toolkit 0.47.0 or later (0.53.1 for Spanish). The game has no French pack, so to get French, pick it in the Toolkit's Language setting.
 
 [size=5]Known issues[/size]
 [list]
@@ -87,7 +87,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-EarlyExpl
 [/list]
 灾难发生前一切照旧。地点开放天数不影响无尽模式、挑战模式和小猫的存档。退伍军人的存档也适用，但有几点不同。他的地点平时随「作战计划」开放，所以设得更晚也不会让地点保持关闭。城郊装备基地仍然只随他的剧情开放，因为提前开放会跳过「取抗干扰模块」那段剧情。他一开始就能出门，所以不会为他触发「探索工具」和「修理工作台」事件。两项科技公司设置在所有模式下都有效。
 
-每项设置都有中英文说明。在 Mod Manager 的「模组」界面，设置支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。
+每项设置都有中英文说明。在 Mod Manager 的「模组」界面，设置支持英文、中文、韩文、日文、俄文、法文和西班牙文。韩文、日文、俄文、法文和西班牙文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本（西班牙文需要 0.53.1）。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。
 
 [size=5]已知问题[/size]
 [list]

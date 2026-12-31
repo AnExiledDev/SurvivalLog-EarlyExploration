@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "language": "es-ES",
+  "name": "Español",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "EarlyExploration.about.Name": {
+      "en": "Early Exploration",
+      "zh": "提前探索",
+      "text": "Early Exploration"
+    },
+    "EarlyExploration.about.Description": {
+      "en": "Set the day each exploration zone opens after the disaster, as early as day one: the Hardware Store, Deserted Supermarket, Abandoned School, Abandoned Hospital and Tech Company. Every zone opens when it normally does until you set its day.",
+      "zh": "设置灾难后各个探索地点开放的天数，最早可以是第一天：社区检修小屋、残破超市、废弃学校、废弃医院和科技公司。设置天数之前，每个地点都和平时一样开放。",
+      "text": "Elige el día en que se abre cada zona de exploración tras el desastre, incluso desde el primer día: la tienda de herramientas, el supermercado en ruinas, la escuela abandonada, el hospital abandonado y la empresa tecnológica. Cada zona se abre cuando lo hace normalmente hasta que elijas su día."
+    },
+    "EarlyExploration.config.TechCompany.MoreThanOneVisitADay": {
+      "en": "Lets you go to the Tech Company more than once a day. Normally a second trip on the same day is refused with \"You have already been here today. Come back tomorrow.\" Off by default.",
+      "zh": "允许一天内多次前往科技公司。平时同一天第二次前往会被拒绝，提示「今天已经来过了，明天才能再进。」默认关闭。",
+      "text": "Te permite ir a la empresa tecnológica más de una vez al día. Normalmente se rechaza un segundo viaje el mismo día con el mensaje «Hoy ya has estado aquí. Vuelve mañana.» Desactivado de forma predeterminada."
+    },
+    "EarlyExploration.config.TechCompany.NoBadge": {
+      "en": "The turnstiles in the Tech Company open without a Staff Badge, in story and endless runs. The turnstiles' tip still tells you to swipe one. Off by default.",
+      "zh": "科技公司的闸机不用工牌也能开启，剧情模式和无尽模式都一样。闸机的提示仍会让你刷工牌。默认关闭。",
+      "text": "Los tornos de acceso de la empresa tecnológica se abren sin una identificación de empleado, en partidas de historia e infinitas. El texto de ayuda de los tornos sigue diciendo que pases una. Desactivado de forma predeterminada."
+    },
+    "EarlyExploration.config.Zones.HardwareStore": {
+      "en": "The day the Hardware Store opens on the exploration map: 1 is the first day after the disaster. Leave it at 0, the default, and it opens when it normally does (day 5). Opening it early also lifts any story lock, so you can go before the story sends you there. A trip there still needs everything it normally does, such as items to bring. For the Veteran it normally opens once his Drone has scouted it. A day you set can open it sooner for him, but a later day can't keep it closed.",
+      "zh": "「社区检修小屋」在探索地图上开放的天数：1 表示灾难后的第一天。保持 0（默认）则和平时一样开放（第 5 天）。提前开放时也会解除剧情锁定，不必等剧情引导就能前往。出发所需的其他条件（例如需要携带的物品）和平时一样。退伍军人的存档里，它平时在无人机侦察过之后开放。设置的天数可以让它为他更早开放，但设得更晚也不会让它保持关闭。",
+      "text": "El día en que la tienda de herramientas se abre en el mapa de salidas: 1 es el primer día tras el desastre. Déjalo en 0, el valor predeterminado, y se abre cuando lo hace normalmente (día 5). Abrirla antes también quita cualquier bloqueo de la historia, así que puedes ir antes de que la historia te mande allí. Un viaje allí sigue requiriendo todo lo que requiere normalmente, como los objetos que hay que llevar. Para el Veterano, normalmente se abre cuando su dron la ha explorado. El día que elijas puede abrírsela antes, pero un día posterior no puede mantenerla cerrada."
+    },
+    "EarlyExploration.config.Zones.DesertedSupermarket": {
+      "en": "The day the Deserted Supermarket opens on the exploration map: 1 is the first day after the disaster. Leave it at 0, the default, and it opens when it normally does (through the story, not before day 5). Opening it early also lifts any story lock, so you can go before the story sends you there. A trip there still needs everything it normally does, such as items to bring. For the Veteran it normally opens through his Combat Plan. A day you set can open it sooner for him, but a later day can't keep it closed.",
+      "zh": "「残破超市」在探索地图上开放的天数：1 表示灾难后的第一天。保持 0（默认）则和平时一样开放（随剧情开放，最早第 5 天）。提前开放时也会解除剧情锁定，不必等剧情引导就能前往。出发所需的其他条件（例如需要携带的物品）和平时一样。退伍军人的存档里，它平时随「作战计划」开放。设置的天数可以让它为他更早开放，但设得更晚也不会让它保持关闭。",
+      "text": "El día en que el supermercado en ruinas se abre en el mapa de salidas: 1 es el primer día tras el desastre. Déjalo en 0, el valor predeterminado, y se abre cuando lo hace normalmente (con la historia, no antes del día 5). Abrirlo antes también quita cualquier bloqueo de la historia, así que puedes ir antes de que la historia te mande allí. Un viaje allí sigue requiriendo todo lo que requiere normalmente, como los objetos que hay que llevar. Para el Veterano, normalmente se abre con su plan de operaciones. El día que elijas puede abrírselo antes, pero un día posterior no puede mantenerlo cerrado."
+    },
+    "EarlyExploration.config.Zones.AbandonedSchool": {
+      "en": "The day the Abandoned School opens on the exploration map: 1 is the first day after the disaster. Leave it at 0, the default, and it opens when it normally does (through the story). Opening it early also lifts any story lock, so you can go before the story sends you there. A trip there still needs everything it normally does, such as items to bring. For the Veteran it normally opens through his Combat Plan. A day you set can open it sooner for him, but a later day can't keep it closed.",
+      "zh": "「废弃学校」在探索地图上开放的天数：1 表示灾难后的第一天。保持 0（默认）则和平时一样开放（随剧情开放）。提前开放时也会解除剧情锁定，不必等剧情引导就能前往。出发所需的其他条件（例如需要携带的物品）和平时一样。退伍军人的存档里，它平时随「作战计划」开放。设置的天数可以让它为他更早开放，但设得更晚也不会让它保持关闭。",
+      "text": "El día en que la escuela abandonada se abre en el mapa de salidas: 1 es el primer día tras el desastre. Déjalo en 0, el valor predeterminado, y se abre cuando lo hace normalmente (con la historia). Abrirla antes también quita cualquier bloqueo de la historia, así que puedes ir antes de que la historia te mande allí. Un viaje allí sigue requiriendo todo lo que requiere normalmente, como los objetos que hay que llevar. Para el Veterano, normalmente se abre con su plan de operaciones. El día que elijas puede abrírsela antes, pero un día posterior no puede mantenerla cerrada."
+    },
+    "EarlyExploration.config.Zones.AbandonedHospital": {
+      "en": "The day the Abandoned Hospital opens on the exploration map: 1 is the first day after the disaster. Leave it at 0, the default, and it opens when it normally does (day 32). Opening it early also lifts any story lock, so you can go before the story sends you there. A trip there still needs everything it normally does, such as items to bring. For the Veteran it normally opens through his Combat Plan. A day you set can open it sooner for him, but a later day can't keep it closed.",
+      "zh": "「废弃医院」在探索地图上开放的天数：1 表示灾难后的第一天。保持 0（默认）则和平时一样开放（第 32 天）。提前开放时也会解除剧情锁定，不必等剧情引导就能前往。出发所需的其他条件（例如需要携带的物品）和平时一样。退伍军人的存档里，它平时随「作战计划」开放。设置的天数可以让它为他更早开放，但设得更晚也不会让它保持关闭。",
+      "text": "El día en que el hospital abandonado se abre en el mapa de salidas: 1 es el primer día tras el desastre. Déjalo en 0, el valor predeterminado, y se abre cuando lo hace normalmente (día 32). Abrirlo antes también quita cualquier bloqueo de la historia, así que puedes ir antes de que la historia te mande allí. Un viaje allí sigue requiriendo todo lo que requiere normalmente, como los objetos que hay que llevar. Para el Veterano, normalmente se abre con su plan de operaciones. El día que elijas puede abrírselo antes, pero un día posterior no puede mantenerlo cerrado."
+    },
+    "EarlyExploration.config.Zones.TechCompany": {
+      "en": "The day the Tech Company opens on the exploration map: 1 is the first day after the disaster. Leave it at 0, the default, and it opens when it normally does (through the story). Opening it early also lifts any story lock, so you can go before the story sends you there. A trip there still needs everything it normally does, such as items to bring. For the Veteran it normally opens through his Combat Plan. A day you set can open it sooner for him, but a later day can't keep it closed.",
+      "zh": "「科技公司」在探索地图上开放的天数：1 表示灾难后的第一天。保持 0（默认）则和平时一样开放（随剧情开放）。提前开放时也会解除剧情锁定，不必等剧情引导就能前往。出发所需的其他条件（例如需要携带的物品）和平时一样。退伍军人的存档里，它平时随「作战计划」开放。设置的天数可以让它为他更早开放，但设得更晚也不会让它保持关闭。",
+      "text": "El día en que la empresa tecnológica se abre en el mapa de salidas: 1 es el primer día tras el desastre. Déjalo en 0, el valor predeterminado, y se abre cuando lo hace normalmente (con la historia). Abrirla antes también quita cualquier bloqueo de la historia, así que puedes ir antes de que la historia te mande allí. Un viaje allí sigue requiriendo todo lo que requiere normalmente, como los objetos que hay que llevar. Para el Veterano, normalmente se abre con su plan de operaciones. El día que elijas puede abrírsela antes, pero un día posterior no puede mantenerla cerrada."
+    },
+    "EarlyExploration.config.Zones.OutskirtsSupplyBase": {
+      "en": "The day the Outskirts Supply Base opens on the exploration map: 1 is the first day after the disaster. Leave it at 0, the default, and it opens when it normally does (day 55, only in saves on the Winter Rules). Opening it early also lifts any story lock, so you can go before the story sends you there. A trip there still needs everything it normally does, such as items to bring. It doesn't open in saves on the Autumn Rules, so this setting does nothing there. The Veteran's runs aren't changed. He gets here through his Combat Plan, and opening it early would skip the Anti-Jamming Module part of his story.",
+      "zh": "「城郊装备基地」在探索地图上开放的天数：1 表示灾难后的第一天。保持 0（默认）则和平时一样开放（第 55 天，仅限冬季规则的存档）。提前开放时也会解除剧情锁定，不必等剧情引导就能前往。出发所需的其他条件（例如需要携带的物品）和平时一样。秋季规则的存档里它不会开放，此设置在那里不起作用。不影响退伍军人的存档。他随「作战计划」来到这里，提前开放会跳过他「取抗干扰模块」的剧情。",
+      "text": "El día en que la base de suministros de las afueras se abre en el mapa de salidas: 1 es el primer día tras el desastre. Déjalo en 0, el valor predeterminado, y se abre cuando lo hace normalmente (día 55, solo en partidas con las reglas de invierno). Abrirla antes también quita cualquier bloqueo de la historia, así que puedes ir antes de que la historia te mande allí. Un viaje allí sigue requiriendo todo lo que requiere normalmente, como los objetos que hay que llevar. No se abre en partidas con las reglas de otoño, así que este ajuste no hace nada en ellas. Las partidas del Veterano no cambian. Él llega aquí con su plan de operaciones, y abrirla antes se saltaría la parte del módulo antiinterferencias de su historia."
+    }
+  }
+}
